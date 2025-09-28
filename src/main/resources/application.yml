@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    stream:
+      bindings:
+        processSalary-in-0:
+          destination: salary-request-topic
+          content-type: application/json
+        processSalary-out-0:
+          destination: salary-result-topic
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092
