@@ -1,0 +1,31 @@
+server:
+  port: 7050
+
+spring:
+  application:
+    name: "@project.name@"
+    version: "@project.version@"
+  cloud:
+    stream:
+      bindings:
+        processSalaryCalculationRequestEvent-in-0:
+          destination: salary-calculation-request
+          content-type: application/json
+          binder: kafka
+      kafka:
+        binder:
+          brokers: localhost:9092
+          configuration:
+            key.serializer: org.apache.kafka.common.serialization.StringSerializer
+            value.serializer: org.apache.kafka.common.serialization.JsonSerializer
+            key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value.deserializer: org.apache.kafka.common.serialization.JsonDeserializer
+      function:
+        definition: processSalaryCalculationRequestEvent
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+kafka:
+  topics:
+    salary-calculation-response-topic-name: salary-calculation-response
